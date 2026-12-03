@@ -2,15 +2,17 @@
 require('dotenv').config();
 //import express - downloaded using 'npm install express'
 const express = require("express");
-//import mysql2 library
+//import mysql2 library --'npm install mysql2'
 const mysql = require("mysql2");
-//console.log(process.env.prop);
+//import morgan-download using 'npm install morgan'
+const morgan = require("morgan");
 //create an app instance - represents our server/api
 const app = express();
 //define the port our server will run on
 const PORT = 3000;
 //lets us read JSON in request
-app.use(express.json()); 
+app.use(express.json());
+app.use(morgan('dev')); 
 /** To test ther server  running*/
 app.get("/",(req,res)=>{
   res.json({message: "Server is running" })  
@@ -71,9 +73,9 @@ app.get("/users", (req, res) => {
 });
 
 app.get("/getUser",async(req,res)=>{
-  throw new Error("This ia a error");
+  //throw new Error("This ia a error");
   const [rows,fields]=await pool.promise().query('select*from users');
-  console.log(rows);
+  //console.log(rows);
   const result=rows.map(row=>({
     mame:row.name,
     email:row.email,
@@ -90,7 +92,8 @@ app.post('/new-user',async(req,res)=>{
   const json=req.body;
   await pool.promise().query('insert into users(name,email,age) values(?,?,?)',[json.name,json.email,json.age]);
   //console.log(json.name);
-  res.status(201).send();
+  //res.status(404).send('Duplicate Email Entry');
+  res.status(201).send('ok');
   //res.send('ok');
 })
 /**PUT  */
