@@ -90,7 +90,31 @@ app.get("/getUser",async(req,res)=>{
 } */
 app.post('/new-user',async(req,res)=>{
   const json=req.body;
+  if(!json.name|| !json.email || !json.age)
+  {
+    res.status(400).json({
+      message:'you need to provide name email and age'
+  })
+  return;
+}
+if(Object.keys(json).length>3)
+{
+   res.status(400).json({
+      message:'you have provided too many parameters'
+  })
+  return;
+}
+  try{
   await pool.promise().query('insert into users(name,email,age) values(?,?,?)',[json.name,json.email,json.age]);
+  }catch(err){
+    if(err.errno===1062){
+      res.status(404).json({
+        message:'Duplicate email found!'
+      });
+      return;
+    }
+    //throw err;
+  }
   //console.log(json.name);
   //res.status(404).send('Duplicate Email Entry');
   res.status(201).send('ok');
