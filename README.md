@@ -1,3 +1,10 @@
+## Final
+clone repo
+npm install
+copy and fill env.example to .env
+run schema.sql against your data base
+RUN npm run dev to run the server for development
+
 ## node js project with api
 node -v
 npm -v

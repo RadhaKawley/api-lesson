@@ -158,3 +158,4 @@ vite.config.ts.timestamp-*
 
 # dotenv file for database
 .env
+!.env.example
