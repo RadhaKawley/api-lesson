@@ -1,8 +1,10 @@
+//impor dotenv file
+require('dotenv').config();
 //import express - downloaded using 'npm install express'
 const express = require("express");
 //import mysql2 library
 const mysql = require("mysql2");
-
+//console.log(process.env.prop);
 //create an app instance - represents our server/api
 const app = express();
 //define the port our server will run on
@@ -16,10 +18,14 @@ app.get("/",(req,res)=>{
 
 //sql connection pool
 const pool = mysql.createPool({
-  host: "localhost",
-  user: "root",
-  password: "#RadhaSQL#", //replace with your actual sql password
-  database: "social",
+  // host: "localhost",
+  // user: "root",
+  // password: "#RadhaSQL#", //replace with your actual sql password
+  // database: "social",
+  host: process.env.host,
+  user: process.env.user,
+  password:process.env.password, //replace with your actual sql password
+  database: process.env.database,
   waitForConnections: true,
   connectionLimit: 10,
   queueLimit: 0,
